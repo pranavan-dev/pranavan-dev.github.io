@@ -1,5 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
+import  Navbar from "./components/Navbar/Navbar";
+import Hero from "./components/Hero/Hero";
+import About from "./components/About/About";
+import Skills from "./components/Skills/Skills";
+// import Experience from "./components/Experience/Experience";
+// import Education from "./components/Education/Education";
 import {
   Github,
   Twitter,
@@ -33,115 +39,115 @@ const App = () => {
 };
 
 /* --- NAVBAR --- */
-const Navbar = () => {
-  return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 py-6">
-      <div className="max-w-5xl mx-auto px-6 flex justify-between items-center">
-        <div className="text-xl font-bold tracking-tighter font-syne text-dark">
-          PRANAVAN
-        </div>
-        <div className="hidden md:flex space-x-10 text-sm font-medium text-dark/70">
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Work</a>
-          <a href="#learning">Learning</a>
-          <a href="#contact">Contact</a>
-        </div>
-        {/* Mobile menu could be added here but keeping it minimal as requested */}
-      </div>
-    </nav>
-  );
-};
+// const Navbar = () => {
+//   return (
+//     <nav className="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 py-6">
+//       <div className="max-w-5xl mx-auto px-6 flex justify-between items-center">
+//         <div className="text-xl font-bold tracking-tighter font-syne text-dark">
+//           PRANAVAN
+//         </div>
+//         <div className="hidden md:flex space-x-10 text-sm font-medium text-dark/70">
+//           <a href="#about">About</a>
+//           <a href="#skills">Skills</a>
+//           <a href="#experience">Work</a>
+//           <a href="#learning">Learning</a>
+//           <a href="#contact">Contact</a>
+//         </div>
+//         {/* Mobile menu could be added here but keeping it minimal as requested */}
+//       </div>
+//     </nav>
+//   );
+// };
 
 /* --- HERO SECTION --- */
-const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const roles = ["Developer", "Freelancer","Undergraduate"];
+// const Hero = () => {
+//   const [roleIndex, setRoleIndex] = useState(0);
+//   const roles = ["Developer", "Freelancer","Undergraduate"];
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 2000);
-    return () => clearInterval(timer);
-  }, []);
+//   useEffect(() => {
+//     const timer = setInterval(() => {
+//       setRoleIndex((prev) => (prev + 1) % roles.length);
+//     }, 2000);
+//     return () => clearInterval(timer);
+//   }, []);
 
-  return (
-    <section className="pt-40 pb-24 md:pt-60 md:pb-40 px-6 max-w-5xl mx-auto grid md:grid-cols-[1.5fr_1fr] gap-12 items-center overflow-hidden">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="relative z-10"
-      >
-        <div className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest mb-6">
-          Full Stack Developer / Open to work
-        </div>
-        <h1 className="text-5xl md:text-6xl lg:text-7xl font-syne font-extrabold text-dark leading-tight mb-6 tracking-tighter">
-          Pranavan
-          <span className="block text-3xl md:text-5xl text-accent mt-2">
-            {roles[roleIndex]}
-          </span>
-        </h1>
-        <p className="text-lg md:text-xl text-dark/60 max-w-lg mb-10 leading-relaxed">
-          I build responsive apps and care about clean code, user experience,
-          and Machine Learning & Robotics. Who thrives at the intersection of
-          code and creativity.
-        </p>
+//   return (
+//     <section className="pt-40 pb-24 md:pt-60 md:pb-40 px-6 max-w-5xl mx-auto grid md:grid-cols-[1.5fr_1fr] gap-12 items-center overflow-hidden">
+//       <motion.div
+//         initial={{ opacity: 0, y: 20 }}
+//         animate={{ opacity: 1, y: 0 }}
+//         transition={{ duration: 0.8, ease: "easeOut" }}
+//         className="relative z-10"
+//       >
+//         <div className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest mb-6">
+//           Full Stack Developer / Open to work
+//         </div>
+//         <h1 className="text-5xl md:text-6xl lg:text-7xl font-syne font-extrabold text-dark leading-tight mb-6 tracking-tighter">
+//           Pranavan
+//           <span className="block text-3xl md:text-5xl text-accent mt-2">
+//             {roles[roleIndex]}
+//           </span>
+//         </h1>
+//         <p className="text-lg md:text-xl text-dark/60 max-w-lg mb-10 leading-relaxed">
+//           I build responsive apps and care about clean code, user experience,
+//           and Machine Learning & Robotics. Who thrives at the intersection of
+//           code and creativity.
+//         </p>
 
-        <div className="flex flex-wrap gap-4 mb-12">
-          <a
-            href="#work"
-            className="px-8 py-4 bg-accent text-white font-bold rounded-none flex items-center gap-2"
-          >
-            View Projects <ArrowRight size={18} />
-          </a>
-          <a
-            href="#"
-            className="px-8 py-4 border-2 border-dark text-dark font-bold rounded-none"
-          >
-            Resume
-          </a>
-        </div>
+//         <div className="flex flex-wrap gap-4 mb-12">
+//           <a
+//             href="#work"
+//             className="px-8 py-4 bg-accent text-white font-bold rounded-none flex items-center gap-2"
+//           >
+//             View Projects <ArrowRight size={18} />
+//           </a>
+//           <a
+//             href="#"
+//             className="px-8 py-4 border-2 border-dark text-dark font-bold rounded-none"
+//           >
+//             Resume
+//           </a>
+//         </div>
 
-        <div className="flex gap-6 mt-8">
-          <SocialIcon
-            icon={<Github size={22} />}
-            href="https://github.com/devpranavan"
-          />
-          <SocialIcon
-            icon={<Twitter size={22} />}
-            href="https://x.com/devpranavan"
-          />
-          <SocialIcon
-            icon={<Linkedin size={22} />}
-            href="https://www.linkedin.com/in/pranavandev/"
-          />
-          <SocialIcon
-            icon={<Mail size={22} />}
-            href="mailto:pranavan.dev@gmail.com"
-          />
-        </div>
-      </motion.div>
+//         <div className="flex gap-6 mt-8">
+//           <SocialIcon
+//             icon={<Github size={22} />}
+//             href="https://github.com/devpranavan"
+//           />
+//           <SocialIcon
+//             icon={<Twitter size={22} />}
+//             href="https://x.com/devpranavan"
+//           />
+//           <SocialIcon
+//             icon={<Linkedin size={22} />}
+//             href="https://www.linkedin.com/in/pranavandev/"
+//           />
+//           <SocialIcon
+//             icon={<Mail size={22} />}
+//             href="mailto:pranavan.dev@gmail.com"
+//           />
+//         </div>
+//       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, delay: 0.2 }}
-        className="hidden md:flex justify-end items-center relative z-0"
-      >
-        <div className="relative w-full max-w-xs lg:max-w-sm aspect-[4/5] bg-[#F9F9F9] border border-gray-100 p-4">
-          <img
-            src={profileImg}
-            alt="Pranavan"
-            className="w-full h-full object-cover"
-          />
-          {/* Decorative Teal Corner */}
-          <div className="absolute -bottom-4 -right-4 w-24 h-24 border-r-4 border-b-4 border-accent" />
-        </div>
-      </motion.div>
-    </section>
-  );
-};
+//       <motion.div
+//         initial={{ opacity: 0, scale: 0.9 }}
+//         animate={{ opacity: 1, scale: 1 }}
+//         transition={{ duration: 1, delay: 0.2 }}
+//         className="hidden md:flex justify-end items-center relative z-0"
+//       >
+//         <div className="relative w-full max-w-xs lg:max-w-sm aspect-[4/5] bg-[#F9F9F9] border border-gray-100 p-4">
+//           <img
+//             src={profileImg}
+//             alt="Pranavan"
+//             className="w-full h-full object-cover"
+//           />
+//           {/* Decorative Teal Corner */}
+//           <div className="absolute -bottom-4 -right-4 w-24 h-24 border-r-4 border-b-4 border-accent" />
+//         </div>
+//       </motion.div>
+//     </section>
+//   );
+// };
 
 const SocialIcon = ({ icon, href }) => (
   <a
@@ -155,127 +161,127 @@ const SocialIcon = ({ icon, href }) => (
 );
 
 /* --- ABOUT SECTION --- */
-const About = () => {
-  return (
-    <section
-      id="about"
-      className="py-24 md:py-40 px-6 max-w-5xl mx-auto border-t border-gray-100"
-    >
-      <Label index="01" text="ABOUT" />
-      <h2 className="text-3xl md:text-5xl font-syne font-bold mb-16">
-        Who I Am
-      </h2>
-      <div className="grid md:grid-cols-2 gap-12 md:gap-24">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <p className="text-xl md:text-2xl text-dark/80 leading-relaxed font-light">
-            I am a Software Engineering undergraduate and currently serving as a
-            Software Intern at{" "}
-            <span className="text-accent font-medium title">MyDynamica</span>, a
-            dynamic university startup. My journey in tech is driven by a
-            passion for solving complex problems through elegant code.
-          </p>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <p className="text-lg text-dark/60 leading-relaxed">
-            As a React + PHP/Laravel developer, I specialize in building robust
-            backend systems and intuitive frontend experiences. I'm constantly
-            exploring modern UI design trends and automation to streamline
-            workflows, while nurturing my interest in Machine Learning and
-            Robotics.
-          </p>
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+// const About = () => {
+//   return (
+//     <section
+//       id="about"
+//       className="py-24 md:py-40 px-6 max-w-5xl mx-auto border-t border-gray-100"
+//     >
+//       <Label index="01" text="ABOUT" />
+//       <h2 className="text-3xl md:text-5xl font-syne font-bold mb-16">
+//         Who I Am
+//       </h2>
+//       <div className="grid md:grid-cols-2 gap-12 md:gap-24">
+//         <motion.div
+//           initial={{ opacity: 0, y: 30 }}
+//           whileInView={{ opacity: 1, y: 0 }}
+//           viewport={{ once: true }}
+//           transition={{ duration: 0.8 }}
+//         >
+//           <p className="text-xl md:text-2xl text-dark/80 leading-relaxed font-light">
+//             I am a Software Engineering undergraduate and currently serving as a
+//             Software Intern at{" "}
+//             <span className="text-accent font-medium title">MyDynamica</span>, a
+//             dynamic university startup. My journey in tech is driven by a
+//             passion for solving complex problems through elegant code.
+//           </p>
+//         </motion.div>
+//         <motion.div
+//           initial={{ opacity: 0, y: 30 }}
+//           whileInView={{ opacity: 1, y: 0 }}
+//           viewport={{ once: true }}
+//           transition={{ duration: 0.8, delay: 0.2 }}
+//         >
+//           <p className="text-lg text-dark/60 leading-relaxed">
+//             As a React + PHP/Laravel developer, I specialize in building robust
+//             backend systems and intuitive frontend experiences. I'm constantly
+//             exploring modern UI design trends and automation to streamline
+//             workflows, while nurturing my interest in Machine Learning and
+//             Robotics.
+//           </p>
+//         </motion.div>
+//       </div>
+//     </section>
+//   );
+// };
 
 /* --- SKILLS SECTION --- */
-const Skills = () => {
-  const categories = [
-    {
-      title: "Languages",
-      icon: <Code className="text-accent" />,
-      skills: ["Java", "Python", "C#", "JavaScript(ES6+)", "PHP", "SQL"],
-    },
-    {
-      title: "Tech",
-      icon: <Server className="text-accent" />,
-      skills: [
-        "Laravel",
-        "React",
-        "jQuery",
-        "Livewire",
-        "Filement",
-        "Tailwind CSS",
-        "Bootstrap"
-      ],
-    },
-    {
-      title: "Tools",
-      icon: <Wrench className="text-accent" />,
-      skills: ["Git & GitHub", "Docker", "Figma", "VS Code", "Postman","Visual Studio","IntelliJ IDEA"],
-    },
-    {
-      title: "DBMS",
-      icon: <Database className="text-accent" />,
-      skills: ["MySQL", "MariaDB", "MongoDB", "PostgreSQL", "SQLite"],
-    },
-    // {
-    //   title: "DBMS",
-    //   icon: <Database className="text-accent" />,
-    //   skills: ["MySQL", "MariaDB", "MongoDB", "PostgreSQL", "SQLite"],
-    // },
-  ];
+// const Skills = () => {
+//   const categories = [
+//     {
+//       title: "Languages",
+//       icon: <Code className="text-accent" />,
+//       skills: ["Java", "Python", "C#", "JavaScript(ES6+)", "PHP", "SQL"],
+//     },
+//     {
+//       title: "Tech",
+//       icon: <Server className="text-accent" />,
+//       skills: [
+//         "Laravel",
+//         "React",
+//         "jQuery",
+//         "Livewire",
+//         "Filement",
+//         "Tailwind CSS",
+//         "Bootstrap"
+//       ],
+//     },
+//     {
+//       title: "Tools",
+//       icon: <Wrench className="text-accent" />,
+//       skills: ["Git & GitHub", "Docker", "Figma", "VS Code", "Postman","Visual Studio","IntelliJ IDEA"],
+//     },
+//     {
+//       title: "DBMS",
+//       icon: <Database className="text-accent" />,
+//       skills: ["MySQL", "MariaDB", "MongoDB", "PostgreSQL", "SQLite"],
+//     },
+//     // {
+//     //   title: "DBMS",
+//     //   icon: <Database className="text-accent" />,
+//     //   skills: ["MySQL", "MariaDB", "MongoDB", "PostgreSQL", "SQLite"],
+//     // },
+//   ];
 
-  return (
-    <section
-      id="skills"
-      className="py-24 md:py-40 px-6 max-w-5xl mx-auto border-t border-gray-100"
-    >
-      <Label index="02" text="SKILLS" />
-      <h2 className="text-3xl md:text-5xl font-syne font-bold mb-16">
-        What I Know
-      </h2>
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {categories.map((cat, idx) => (
-          <motion.div
-            key={cat.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: idx * 0.1 }}
-            className="p-10 border border-gray-100 bg-[#F9F9F9] flex flex-col items-start"
-          >
-            <div className="mb-6">{cat.icon}</div>
-            <h3 className="text-xl font-syne font-bold mb-6 uppercase tracking-tight">
-              {cat.title}
-            </h3>
-            <ul className="space-y-3">
-              {cat.skills.map((s) => (
-                <li
-                  key={s}
-                  className="text-dark/60 text-sm flex items-center gap-2"
-                >
-                  <span className="w-1.5 h-1.5 bg-accent rounded-full" /> {s}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        ))}
-      </div>
-    </section>
-  );
-};
+//   return (
+//     <section
+//       id="skills"
+//       className="py-24 md:py-40 px-6 max-w-5xl mx-auto border-t border-gray-100"
+//     >
+//       <Label index="02" text="SKILLS" />
+//       <h2 className="text-3xl md:text-5xl font-syne font-bold mb-16">
+//         What I Know
+//       </h2>
+//       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+//         {categories.map((cat, idx) => (
+//           <motion.div
+//             key={cat.title}
+//             initial={{ opacity: 0, y: 30 }}
+//             whileInView={{ opacity: 1, y: 0 }}
+//             viewport={{ once: true }}
+//             transition={{ duration: 0.6, delay: idx * 0.1 }}
+//             className="p-10 border border-gray-100 bg-[#F9F9F9] flex flex-col items-start"
+//           >
+//             <div className="mb-6">{cat.icon}</div>
+//             <h3 className="text-xl font-syne font-bold mb-6 uppercase tracking-tight">
+//               {cat.title}
+//             </h3>
+//             <ul className="space-y-3">
+//               {cat.skills.map((s) => (
+//                 <li
+//                   key={s}
+//                   className="text-dark/60 text-sm flex items-center gap-2"
+//                 >
+//                   <span className="w-1.5 h-1.5 bg-accent rounded-full" /> {s}
+//                 </li>
+//               ))}
+//             </ul>
+//           </motion.div>
+//         ))}
+//       </div>
+//     </section>
+//   );
+// };
 
 /* --- EXPERIENCE SECTION --- */
 const Experience = () => {

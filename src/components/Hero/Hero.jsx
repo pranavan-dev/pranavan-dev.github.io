@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Github, Twitter, Linkedin, Mail, ArrowRight } from 'lucide-react';
-import profileImg from '../assets/profile.jpg';
+import profileImg from '../../assets/profile.jpg';
 
 const Hero = () => {
   const [roleIndex, setRoleIndex] = useState(0);

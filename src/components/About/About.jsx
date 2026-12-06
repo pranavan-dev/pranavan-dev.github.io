@@ -1,5 +1,5 @@
 import React from 'react';
-
+import { motion } from 'framer-motion';
 const Label = ({ index, text }) => (
   <div className="flex items-center gap-4 mb-8">
     <span className="text-xs font-bold text-accent font-syne tracking-widest">{index} /</span>
