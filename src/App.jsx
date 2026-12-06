@@ -1,468 +1,266 @@
-import React, { useState, useEffect } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
-import  Navbar from "./components/Navbar/Navbar";
-import Hero from "./components/Hero/Hero";
-import About from "./components/About/About";
-import Skills from "./components/Skills/Skills";
-// import Experience from "./components/Experience/Experience";
-// import Education from "./components/Education/Education";
-import {
-  Github,
-  Twitter,
-  Linkedin,
-  Mail,
-  ArrowRight,
-  Code,
-  Server,
-  Wrench,
-  Database,
-  Award,
-  BookOpen,
-  ExternalLink,
-  X,
-} from "lucide-react";
-import profileImg from "./assets/profile.jpg";
-import EduLogo from "/src/assets/university-of-kelaniya-logo.png";
 
-const App = () => {
-  return (
-    <div className="min-h-screen bg-white selection:bg-accent selection:text-white">
-      <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Education />
-      <Footer />
-    </div>
-  );
-};
+import { useEffect, useState } from "react";
+import { Github, Linkedin, ArrowUpRight, Terminal } from "lucide-react";
 
-/* --- NAVBAR --- */
-// const Navbar = () => {
-//   return (
-//     <nav className="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 py-6">
-//       <div className="max-w-5xl mx-auto px-6 flex justify-between items-center">
-//         <div className="text-xl font-bold tracking-tighter font-syne text-dark">
-//           PRANAVAN
-//         </div>
-//         <div className="hidden md:flex space-x-10 text-sm font-medium text-dark/70">
-//           <a href="#about">About</a>
-//           <a href="#skills">Skills</a>
-//           <a href="#experience">Work</a>
-//           <a href="#learning">Learning</a>
-//           <a href="#contact">Contact</a>
-//         </div>
-//         {/* Mobile menu could be added here but keeping it minimal as requested */}
-//       </div>
-//     </nav>
-//   );
-// };
+const LAUNCH_DATE = new Date("2026-12-31T18:30:00Z").getTime();
 
-/* --- HERO SECTION --- */
-// const Hero = () => {
-//   const [roleIndex, setRoleIndex] = useState(0);
-//   const roles = ["Developer", "Freelancer","Undergraduate"];
+function getTimeLeft() {
+  const difference = Math.max(0, LAUNCH_DATE - Date.now());
 
-//   useEffect(() => {
-//     const timer = setInterval(() => {
-//       setRoleIndex((prev) => (prev + 1) % roles.length);
-//     }, 2000);
-//     return () => clearInterval(timer);
-//   }, []);
+  return {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((difference / (1000 * 60)) % 60),
+    seconds: Math.floor((difference / 1000) % 60),
+  };
+}
 
-//   return (
-//     <section className="pt-40 pb-24 md:pt-60 md:pb-40 px-6 max-w-5xl mx-auto grid md:grid-cols-[1.5fr_1fr] gap-12 items-center overflow-hidden">
-//       <motion.div
-//         initial={{ opacity: 0, y: 20 }}
-//         animate={{ opacity: 1, y: 0 }}
-//         transition={{ duration: 0.8, ease: "easeOut" }}
-//         className="relative z-10"
-//       >
-//         <div className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest mb-6">
-//           Full Stack Developer / Open to work
-//         </div>
-//         <h1 className="text-5xl md:text-6xl lg:text-7xl font-syne font-extrabold text-dark leading-tight mb-6 tracking-tighter">
-//           Pranavan
-//           <span className="block text-3xl md:text-5xl text-accent mt-2">
-//             {roles[roleIndex]}
-//           </span>
-//         </h1>
-//         <p className="text-lg md:text-xl text-dark/60 max-w-lg mb-10 leading-relaxed">
-//           I build responsive apps and care about clean code, user experience,
-//           and Machine Learning & Robotics. Who thrives at the intersection of
-//           code and creativity.
-//         </p>
+function App() {
+  const [timeLeft, setTimeLeft] = useState(getTimeLeft());
+  const [typedText, setTypedText] = useState("");
+  const [completed, setCompleted] = useState(false);
 
-//         <div className="flex flex-wrap gap-4 mb-12">
-//           <a
-//             href="#work"
-//             className="px-8 py-4 bg-accent text-white font-bold rounded-none flex items-center gap-2"
-//           >
-//             View Projects <ArrowRight size={18} />
-//           </a>
-//           <a
-//             href="#"
-//             className="px-8 py-4 border-2 border-dark text-dark font-bold rounded-none"
-//           >
-//             Resume
-//           </a>
-//         </div>
+  const terminalText = "Building something meaningful...";
 
-//         <div className="flex gap-6 mt-8">
-//           <SocialIcon
-//             icon={<Github size={22} />}
-//             href="https://github.com/devpranavan"
-//           />
-//           <SocialIcon
-//             icon={<Twitter size={22} />}
-//             href="https://x.com/devpranavan"
-//           />
-//           <SocialIcon
-//             icon={<Linkedin size={22} />}
-//             href="https://www.linkedin.com/in/pranavandev/"
-//           />
-//           <SocialIcon
-//             icon={<Mail size={22} />}
-//             href="mailto:pranavan.dev@gmail.com"
-//           />
-//         </div>
-//       </motion.div>
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(getTimeLeft());
+    }, 1000);
 
-//       <motion.div
-//         initial={{ opacity: 0, scale: 0.9 }}
-//         animate={{ opacity: 1, scale: 1 }}
-//         transition={{ duration: 1, delay: 0.2 }}
-//         className="hidden md:flex justify-end items-center relative z-0"
-//       >
-//         <div className="relative w-full max-w-xs lg:max-w-sm aspect-[4/5] bg-[#F9F9F9] border border-gray-100 p-4">
-//           <img
-//             src={profileImg}
-//             alt="Pranavan"
-//             className="w-full h-full object-cover"
-//           />
-//           {/* Decorative Teal Corner */}
-//           <div className="absolute -bottom-4 -right-4 w-24 h-24 border-r-4 border-b-4 border-accent" />
-//         </div>
-//       </motion.div>
-//     </section>
-//   );
-// };
+    return () => clearInterval(timer);
+  }, []);
 
-const SocialIcon = ({ icon, href }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="text-dark/40"
-  >
-    {icon}
-  </a>
-);
+  useEffect(() => {
+    let index = 0;
 
-/* --- ABOUT SECTION --- */
-// const About = () => {
-//   return (
-//     <section
-//       id="about"
-//       className="py-24 md:py-40 px-6 max-w-5xl mx-auto border-t border-gray-100"
-//     >
-//       <Label index="01" text="ABOUT" />
-//       <h2 className="text-3xl md:text-5xl font-syne font-bold mb-16">
-//         Who I Am
-//       </h2>
-//       <div className="grid md:grid-cols-2 gap-12 md:gap-24">
-//         <motion.div
-//           initial={{ opacity: 0, y: 30 }}
-//           whileInView={{ opacity: 1, y: 0 }}
-//           viewport={{ once: true }}
-//           transition={{ duration: 0.8 }}
-//         >
-//           <p className="text-xl md:text-2xl text-dark/80 leading-relaxed font-light">
-//             I am a Software Engineering undergraduate and currently serving as a
-//             Software Intern at{" "}
-//             <span className="text-accent font-medium title">MyDynamica</span>, a
-//             dynamic university startup. My journey in tech is driven by a
-//             passion for solving complex problems through elegant code.
-//           </p>
-//         </motion.div>
-//         <motion.div
-//           initial={{ opacity: 0, y: 30 }}
-//           whileInView={{ opacity: 1, y: 0 }}
-//           viewport={{ once: true }}
-//           transition={{ duration: 0.8, delay: 0.2 }}
-//         >
-//           <p className="text-lg text-dark/60 leading-relaxed">
-//             As a React + PHP/Laravel developer, I specialize in building robust
-//             backend systems and intuitive frontend experiences. I'm constantly
-//             exploring modern UI design trends and automation to streamline
-//             workflows, while nurturing my interest in Machine Learning and
-//             Robotics.
-//           </p>
-//         </motion.div>
-//       </div>
-//     </section>
-//   );
-// };
+    const typingTimer = setInterval(() => {
+      index++;
+      setTypedText(terminalText.slice(0, index));
 
-/* --- SKILLS SECTION --- */
-// const Skills = () => {
-//   const categories = [
-//     {
-//       title: "Languages",
-//       icon: <Code className="text-accent" />,
-//       skills: ["Java", "Python", "C#", "JavaScript(ES6+)", "PHP", "SQL"],
-//     },
-//     {
-//       title: "Tech",
-//       icon: <Server className="text-accent" />,
-//       skills: [
-//         "Laravel",
-//         "React",
-//         "jQuery",
-//         "Livewire",
-//         "Filement",
-//         "Tailwind CSS",
-//         "Bootstrap"
-//       ],
-//     },
-//     {
-//       title: "Tools",
-//       icon: <Wrench className="text-accent" />,
-//       skills: ["Git & GitHub", "Docker", "Figma", "VS Code", "Postman","Visual Studio","IntelliJ IDEA"],
-//     },
-//     {
-//       title: "DBMS",
-//       icon: <Database className="text-accent" />,
-//       skills: ["MySQL", "MariaDB", "MongoDB", "PostgreSQL", "SQLite"],
-//     },
-//     // {
-//     //   title: "DBMS",
-//     //   icon: <Database className="text-accent" />,
-//     //   skills: ["MySQL", "MariaDB", "MongoDB", "PostgreSQL", "SQLite"],
-//     // },
-//   ];
+      if (index >= terminalText.length) {
+        clearInterval(typingTimer);
+        setCompleted(true);
+      }
+    }, 75);
 
-//   return (
-//     <section
-//       id="skills"
-//       className="py-24 md:py-40 px-6 max-w-5xl mx-auto border-t border-gray-100"
-//     >
-//       <Label index="02" text="SKILLS" />
-//       <h2 className="text-3xl md:text-5xl font-syne font-bold mb-16">
-//         What I Know
-//       </h2>
-//       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-//         {categories.map((cat, idx) => (
-//           <motion.div
-//             key={cat.title}
-//             initial={{ opacity: 0, y: 30 }}
-//             whileInView={{ opacity: 1, y: 0 }}
-//             viewport={{ once: true }}
-//             transition={{ duration: 0.6, delay: idx * 0.1 }}
-//             className="p-10 border border-gray-100 bg-[#F9F9F9] flex flex-col items-start"
-//           >
-//             <div className="mb-6">{cat.icon}</div>
-//             <h3 className="text-xl font-syne font-bold mb-6 uppercase tracking-tight">
-//               {cat.title}
-//             </h3>
-//             <ul className="space-y-3">
-//               {cat.skills.map((s) => (
-//                 <li
-//                   key={s}
-//                   className="text-dark/60 text-sm flex items-center gap-2"
-//                 >
-//                   <span className="w-1.5 h-1.5 bg-accent rounded-full" /> {s}
-//                 </li>
-//               ))}
-//             </ul>
-//           </motion.div>
-//         ))}
-//       </div>
-//     </section>
-//   );
-// };
+    return () => clearInterval(typingTimer);
+  }, []);
 
-/* --- EXPERIENCE SECTION --- */
-const Experience = () => {
-  const jobs = [
-    {
-      company: "MyDynamica",
-      role: "Software Intern",
-      duration: "Present",
-      description: [
-        "Developing core features for university management tools using Laravel.",
-        "Building responsive user interfaces with React and Tailwind CSS.",
-        "Optimizing database queries and system performance.",
-        "Collaborating with the startup team on UI/UX improvements.",
-      ],
-    },
+  const countdownItems = [
+    { label: "Days", value: timeLeft.days },
+    { label: "Hours", value: timeLeft.hours },
+    { label: "Minutes", value: timeLeft.minutes },
+    { label: "Seconds", value: timeLeft.seconds },
   ];
 
   return (
-    <section
-      id="experience"
-      className="py-24 md:py-40 px-6 max-w-5xl mx-auto border-t border-gray-100"
-    >
-      <Label index="03" text="EXPERIENCE" />
-      <h2 className="text-3xl md:text-5xl font-syne font-bold mb-16">
-        Where I've Worked
-      </h2>
-      <div className="space-y-12">
-        {jobs.map((job, idx) => (
-          <motion.div
-            key={job.company}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="p-12 border border-gray-100"
-          >
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-              <div>
-                <h3 className="text-2xl font-syne font-bold text-dark">
-                  {job.company}
-                </h3>
-                <p className="text-accent font-medium tracking-wide">
-                  {job.role}
-                </p>
+    <main className="landing-page">
+      <div className="background-grid" />
+      <div className="glow glow-one" />
+      <div className="glow glow-two" />
+      <ParticleCanvas />
+
+      <nav className="navbar">
+        <a href="#" className="brand">
+          <span className="brand-mark">P.</span>
+          <span>PRANAVAN<span className="brand-muted">.DEV</span></span>
+        </a>
+
+        <span className="status">
+          <span className="status-dot" />
+          WEBSITE UNDER DEVELOPMENT
+        </span>
+      </nav>
+
+      <section className="hero">
+        <div className="hero-content">
+          <div className="eyebrow">
+            <span className="eyebrow-line" />
+            A NEW DIGITAL EXPERIENCE
+          </div>
+
+          <h1>
+            Something
+            <br />
+            <span className="gradient-text">Awesome</span>
+            <br />
+            Is In The Works<span className="orange-dot">.</span>
+          </h1>
+
+          <p className="description">
+            I'm working behind the scenes to build a new experience.
+            A place to showcase my work, projects, and journey in technology.
+          </p>
+
+          <div className="terminal-window">
+            <div className="terminal-header">
+              <div className="terminal-dots">
+                <span />
+                <span />
+                <span />
               </div>
-              <div className="text-dark/40 font-syne font-bold text-sm tracking-widest uppercase">
-                {job.duration}
+              <div className="terminal-title">
+                <Terminal size={13} />
+                <span>developer@pranavan:~</span>
               </div>
             </div>
-            <ul className="space-y-4 max-w-2xl">
-              {job.description.map((item, i) => (
-                <li key={i} className="text-dark/60 leading-relaxed flex gap-4">
-                  <span className="text-accent mt-1.5">•</span>
-                  {item}
-                </li>
+
+            <div className="terminal-body">
+              <span className="terminal-prompt">➜</span>
+              <span className="terminal-path">~</span>
+              <span className="terminal-command">{typedText}</span>
+              <span className={`cursor ${completed ? "blink" : ""}`} />
+            </div>
+          </div>
+
+          <div className="countdown-section">
+            <div className="countdown-heading">
+              <span>THE NEW SITE GOES LIVE IN</span>
+              <span className="launch-date">01 JAN 2027</span>
+            </div>
+
+            <div className="countdown">
+              {countdownItems.map((item) => (
+                <div className="countdown-item" key={item.label}>
+                  <div className="countdown-value">
+                    {String(item.value).padStart(2, "0")}
+                  </div>
+                  <div className="countdown-label">{item.label}</div>
+                </div>
               ))}
-            </ul>
-          </motion.div>
-        ))}
-      </div>
-    </section>
-  );
-};
-
-/* --- EDUCATION SECTION --- */
-const Education = () => {
-  return (
-    <section
-      id="learning"
-      className="py-24 md:py-40 px-6 max-w-5xl mx-auto border-t border-gray-100"
-    >
-      <Label index="04" text="EDUCATION" />
-      <h2 className="text-3xl md:text-5xl font-syne font-bold mb-16">
-        Where I'm Learning
-      </h2>
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="p-12 border border-accent/20 bg-accent/[0.02]"
-      >
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div className="flex gap-6 items-center">
-            <div className="bg-accent/[0.02] p-4">
-              {/* <BookOpen className="text-white" size={32} /> */}
-              <span>
-                <img src={EduLogo} width={125} height={125}></img>
-              </span>
-            </div>
-            <div>
-              <h3 className="text-2xl font-syne font-bold">
-                University of Kelaniya
-              </h3>
-              <p className="text-dark/60">
-                B.Sc.Honours in Software Engineering (Undergraduate)
-              </p>
             </div>
           </div>
-          <div className="text-dark/40 font-syne font-bold text-sm tracking-widest uppercase border border-gray-100 px-4 py-2">
-            2026 — 2030
+
+          <div className="social-links">
+            <span className="social-caption">FIND ME HERE</span>
+
+            <a
+              href="https://github.com/pranavan-dev"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
+              <Github size={18} />
+              <span>GitHub</span>
+              <ArrowUpRight size={14} />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/pranavandev/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <Linkedin size={18} />
+              <span>LinkedIn</span>
+              <ArrowUpRight size={14} />
+            </a>
           </div>
         </div>
-      </motion.div>
-    </section>
-  );
-};
 
-/* --- FOOTER / CONTACT --- */
-const Footer = () => {
-  return (
-    <section
-      id="contact"
-      className="pt-24 pb-12 px-6 max-w-5xl mx-auto border-t border-dark"
-    >
-      <div className="py-24 space-y-12">
-        <h2 className="text-4xl md:text-6xl font-syne font-extrabold text-dark leading-none">
-          Let's <br /> Connect
-        </h2>
-        <p className="text-xl md:text-2xl text-dark/40 max-w-2xl font-light">
-          I'm open to collaborations, freelance projects, and internships. Feel
-          free to reach out.
-        </p>
-        <div className="flex gap-8 md:gap-12 flex-wrap">
-          <ContactLink
-            label="Email"
-            value="pranavan.dev@gmail.com"
-            className="bg-teal-400 text-black px-6 py-3 rounded-lg font-semibold"
-            href="mailto:pranavan.dev@gmail.com"
-          />
-          <ContactLink
-            label="LinkedIn"
-            value="Pranavan Sanmugananthan"
-            href="https://www.linkedin.com/in/pranavandev/"
-          />
-          <ContactLink
-            label="GitHub"
-            value="@devpranavan"
-            href="https://github.com/devpranavan"
-          />
-          <ContactLink
-            label="Twitter"
-            value="@devpranavan"
-            href="https://x.com/devpranavan"
-          />
+        <div className="hero-decoration" aria-hidden="true">
+          <div className="orbit orbit-one" />
+          <div className="orbit orbit-two" />
+          <div className="orbit-core">
+            <span>P</span>
+          </div>
+          <div className="orbit-label">CREATING THE FUTURE</div>
         </div>
-      </div>
-      <div className="pt-24 flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-bold text-dark/40 font-syne tracking-widest uppercase">
-        <div>© 2024 PRANAVAN. ALL RIGHTS RESERVED.</div>
-        <div>BUILT WITH REACT & TAILWIND</div>
-      </div>
-    </section>
+      </section>
+
+      <footer className="footer">
+        <span>© 2026 PRANAVAN S.</span>
+        <span>DESIGNED & DEVELOPED WITH PASSION</span>
+        <span>SRI LANKA <span className="footer-dot">●</span></span>
+      </footer>
+    </main>
   );
-};
+}
 
-const ContactLink = ({ label, value, href }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="block group"
-  >
-    <div className="text-xs font-bold text-accent uppercase tracking-widest mb-1">
-      {label}
-    </div>
-    <div className="text-lg md:text-xl font-syne font-bold text-dark flex items-center gap-2">
-      {value} <ExternalLink size={18} className="text-dark/20" />
-    </div>
-  </a>
-);
+function ParticleCanvas() {
+  useEffect(() => {
+    const canvas = document.getElementById("particle-canvas");
+    const context = canvas.getContext("2d");
+    let animationFrame;
+    let particles = [];
 
-/* --- UTILS --- */
-const Label = ({ index, text }) => (
-  <div className="flex items-center gap-4 mb-8">
-    <span className="text-xs font-bold text-accent font-syne tracking-widest">
-      {index} /
-    </span>
-    <span className="text-xs font-bold text-dark/40 font-syne tracking-widest uppercase">
-      {text}
-    </span>
-  </div>
-);
+    const resize = () => {
+      canvas.width = window.innerWidth * window.devicePixelRatio;
+      canvas.height = window.innerHeight * window.devicePixelRatio;
+      context.setTransform(
+        window.devicePixelRatio, 0, 0,
+        window.devicePixelRatio, 0, 0
+      );
+
+      particles = Array.from({ length: 65 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        radius: Math.random() * 1.6 + 0.4,
+        speedX: (Math.random() - 0.5) * 0.35,
+        speedY: (Math.random() - 0.5) * 0.35,
+        opacity: Math.random() * 0.55 + 0.15,
+      }));
+    };
+
+    const draw = () => {
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      particles.forEach((particle) => {
+        particle.x += particle.speedX;
+        particle.y += particle.speedY;
+
+        if (particle.x < 0 || particle.x > window.innerWidth) {
+          particle.speedX *= -1;
+        }
+
+        if (particle.y < 0 || particle.y > window.innerHeight) {
+          particle.speedY *= -1;
+        }
+
+        context.beginPath();
+        context.arc(
+          particle.x,
+          particle.y,
+          particle.radius,
+          0,
+          Math.PI * 2
+        );
+        context.fillStyle = `rgba(255, 126, 45, ${particle.opacity})`;
+        context.fill();
+      });
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i];
+          const b = particles[j];
+          const distance = Math.hypot(a.x - b.x, a.y - b.y);
+
+          if (distance < 115) {
+            context.beginPath();
+            context.moveTo(a.x, a.y);
+            context.lineTo(b.x, b.y);
+            context.strokeStyle =
+              `rgba(255, 126, 45, ${0.12 * (1 - distance / 115)})`;
+            context.lineWidth = 0.6;
+            context.stroke();
+          }
+        }
+      }
+
+      animationFrame = requestAnimationFrame(draw);
+    };
+
+    resize();
+    draw();
+    window.addEventListener("resize", resize);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  return <canvas id="particle-canvas" className="particle-canvas" />;
+}
 
 export default App;
