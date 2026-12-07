@@ -63,7 +63,7 @@ function App() {
       <nav className="navbar">
         <a href="#" className="brand">
           <span className="brand-mark">P.</span>
-          <span>PRANAVAN<span className="brand-muted">.DEV</span></span>
+          <span>PRANAVAN<span className="brand-muted">-DEV</span></span>
         </a>
 
         <span className="status">
