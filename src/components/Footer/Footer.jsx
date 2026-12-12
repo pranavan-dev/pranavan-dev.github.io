@@ -9,6 +9,8 @@ import {
   Phone,
   Copy,
   Check,
+  Instagram,
+  Facebook,
 } from "lucide-react";
 
 const links = [
@@ -36,6 +38,18 @@ const links = [
     value: "@pranavan_dev",
     href: "https://x.com/pranavan_dev",
     icon: Twitter,
+  },
+  {
+    label : "Instagram",
+    value: "pranavan_dev",
+    href:"https://www.instagra  m.com/pranavan_dev/",
+    icon: Instagram,
+  },
+  {
+    label : "Facebook",
+    value:"pranavandev",
+    href:"https://m.facebook.com/pranavandev/",
+    icon:Facebook,
   },
 ];
 
