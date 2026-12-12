@@ -1,44 +1,87 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { BookOpen } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import { GraduationCap, Calendar } from "lucide-react";
+import SectionHeader from "../SectionHeader";
+import uokLogo from "../../assets/university-of-kelaniya-logo.png";
 
-const Label = ({ index, text }) => (
-  <div className="flex items-center gap-4 mb-8">
-    <span className="text-xs font-bold text-accent font-syne tracking-widest">{index} /</span>
-    <span className="text-xs font-bold text-dark/40 font-syne tracking-widest uppercase">{text}</span>
-  </div>
-);
+const educationItems = [
+  {
+    institution: "University of Kelaniya, Sri Lanka",
+    program: "B.Sc. (Hons) in Software Engineering",
+    status: "Undergraduate",
+    period: "March 2026 – March 2030",
+    logo: uokLogo,
+    highlight: true,
+  },
+  {
+    institution: "J/Manipay Hindu College",
+    program: "Secondary Education",
+    status: "Alumni",
+    period: "January 2015 – January 2024",
+    logo: null,
+    highlight: false,
+  },
+];
 
 const Education = () => {
   return (
-    <section id="learning" className="py-24 md:py-40 px-6 max-w-5xl mx-auto border-t border-gray-100">
-      <Label index="04" text="EDUCATION" />
-      <h2 className="text-3xl md:text-5xl font-syne font-bold mb-16">Where I'm Learning</h2>
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="p-12 border border-accent/20 bg-accent/[0.02]"
-      >
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div className="flex gap-6 items-center">
-            <div className="bg-dark p-4">
-              <BookOpen className="text-white" size={32} />
+    <section
+      id="education"
+      className="py-10 md:py-14 px-5 sm:px-6 max-w-5xl mx-auto border-t border-slate-100"
+    >
+      <SectionHeader
+        index="04"
+        label="Education"
+        title="Academic Background"
+      />
+
+      <div className="grid md:grid-cols-2 gap-4">
+        {educationItems.map((edu, idx) => (
+          <motion.div
+            key={edu.institution}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: idx * 0.08 }}
+            className={`p-5 rounded-xl border flex flex-col justify-between gap-4 ${
+              edu.highlight
+                ? "border-accent/30 bg-accent/[0.03]"
+                : "border-slate-200/80 bg-surface"
+            }`}
+          >
+            <div className="flex items-start gap-4">
+              <div className="w-14 h-14 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center shrink-0 p-1.5">
+                {edu.logo ? (
+                  <img
+                    src={edu.logo}
+                    alt={`${edu.institution} logo`}
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <GraduationCap size={26} className="text-accent" />
+                )}
+              </div>
+
+              <div>
+                <span className="inline-block text-[11px] font-mono font-semibold uppercase tracking-wider text-accent mb-1">
+                  {edu.status}
+                </span>
+                <h3 className="text-base sm:text-lg font-display font-bold text-dark leading-snug">
+                  {edu.institution}
+                </h3>
+                <p className="text-sm text-muted mt-0.5">{edu.program}</p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-2xl font-syne font-bold">University of Kelaniya</h3>
-              <p className="text-dark/60">B.Sc.Hons in Software Engineering (Undergraduate)</p>
+
+            <div className="pt-3 border-t border-slate-200/70 flex items-center gap-2 text-xs font-mono font-medium text-muted">
+              <Calendar size={13} className="text-accent" />
+              <span>{edu.period}</span>
             </div>
-          </div>
-          <div className="text-dark/40 font-syne font-bold text-sm tracking-widest uppercase bg-white border border-gray-100 px-4 py-2">
-            2026 — 2030
-          </div>
-        </div>
-      </motion.div>
+          </motion.div>
+        ))}
+      </div>
     </section>
   );
 };
 
 export default Education;
-

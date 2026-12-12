@@ -1,82 +1,154 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Github, Twitter, Linkedin, Mail, ArrowRight } from 'lucide-react';
-import profileImg from '../../assets/profile.jpg';
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  Github,
+  Twitter,
+  Linkedin,
+  Mail,
+  ArrowRight,
+  MapPin,
+  Sparkles,
+} from "lucide-react";
+import profileImg from "../../assets/profile.jpg";
+
+const topSkills = ["Web Development", "Automation", "Project Planning"];
+
+const socials = [
+  {
+    label: "GitHub",
+    icon: Github,
+    href: "https://github.com/pranavan-dev",
+  },
+  {
+    label: "LinkedIn",
+    icon: Linkedin,
+    href: "https://www.linkedin.com/in/pranavandev/",
+  },
+  {
+    label: "X (Twitter)",
+    icon: Twitter,
+    href: "https://x.com/PranavanT2004",
+  },
+  {
+    label: "Email",
+    icon: Mail,
+    href: "mailto:pranavan.dev@gmail.com",
+  },
+];
 
 const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const roles = ["Developer", "Freelancer"];
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 2000);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
-    <section className="pt-40 pb-24 md:pt-60 md:pb-40 px-6 max-w-5xl mx-auto grid md:grid-cols-[1.5fr_1fr] gap-12 items-center overflow-hidden">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="relative z-10"
-      >
-        <div className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest mb-6">
-          Full Stack Developer / Open to work
-        </div>
-        <h1 className="text-5xl md:text-6xl lg:text-7xl font-syne font-extrabold text-dark leading-tight mb-6 tracking-tighter">
-          Pranavan
-          <span className="block text-3xl md:text-5xl text-accent mt-2">
-            {roles[roleIndex]}
-          </span>
-        </h1>
-        <p className="text-lg md:text-xl text-dark/60 max-w-lg mb-10 leading-relaxed">
-          I build responsive apps and care about clean code, user experience, and Machine Learning & Robotics. Who thrives at the intersection of code and creativity.
-        </p>
-        
-        <div className="flex flex-wrap gap-4 mb-12">
-          <a href="#work" className="px-8 py-4 bg-accent text-white font-bold rounded-none flex items-center gap-2">
-            View Projects <ArrowRight size={18} />
-          </a>
-          <a href="#" className="px-8 py-4 border-2 border-dark text-dark font-bold rounded-none">
-            Resume
-          </a>
-        </div>
+    <section className="relative bg-grid-pattern border-b border-slate-100">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 pt-24 pb-10 md:pt-28 md:pb-14 grid md:grid-cols-[1.45fr_0.95fr] gap-8 lg:gap-12 items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+        >
+          <div className="flex flex-wrap items-center gap-2.5 mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+              Open to Opportunities
+            </span>
+            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-muted text-xs font-medium">
+              <MapPin size={12} className="text-accent" />
+              Jaffna, Sri Lanka
+            </span>
+          </div>
 
-        <div className="flex gap-6 mt-8">
-          <SocialIcon icon={<Github size={22} />} href="https://github.com/devpranavan" />
-          <SocialIcon icon={<Twitter size={22} />} href="https://x.com/PranavanT2004" />
-          <SocialIcon icon={<Linkedin size={22} />} href="https://www.linkedin.com/in/pranavandev/" />
-          <SocialIcon icon={<Mail size={22} />} href="mailto:pranavan.dev@gmail.com" />
-        </div>
-      </motion.div>
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-display font-extrabold text-dark leading-[1.12] mb-3">
+            Pranavan Sanmugananthan
+          </h1>
 
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, delay: 0.2 }}
-        className="hidden md:flex justify-end items-center relative z-0"
-      >
-        <div className="relative w-full max-w-xs lg:max-w-sm aspect-[4/5] bg-[#F9F9F9] border border-gray-100 p-4">
-          <img 
-            src={profileImg} 
-            alt="Pranavan" 
-            className="w-full h-full object-cover"
-          />
-          {/* Decorative Teal Corner */}
-          <div className="absolute -bottom-4 -right-4 w-24 h-24 border-r-4 border-b-4 border-accent" />
-        </div>
-      </motion.div>
+          <p className="text-base sm:text-lg font-display font-semibold text-accent mb-4">
+            Software Engineering Undergraduate{" "}
+            <span className="text-slate-300 mx-1">|</span> Aspiring AI Engineer
+          </p>
+
+          <p className="text-sm sm:text-base text-muted max-w-xl leading-relaxed mb-5">
+            Building practical full-stack web applications, enterprise finance &amp;
+            POS systems, and workflow automation—while actively exploring
+            Artificial Intelligence, Machine Learning, and Robotics.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2 mb-6">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted/80 mr-1 inline-flex items-center gap-1">
+              <Sparkles size={12} className="text-accent" /> Top Skills:
+            </span>
+            {topSkills.map((skill) => (
+              <span
+                key={skill}
+                className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-dark"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 mb-6">
+            <a
+              href="#experience"
+              className="px-5 py-2.5 rounded-lg bg-dark text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-accent transition-colors"
+            >
+              View Experience <ArrowRight size={16} />
+            </a>
+            <a
+              href="#contact"
+              className="px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-dark text-sm font-semibold hover:border-dark transition-colors"
+            >
+              Get in Touch
+            </a>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {socials.map(({ label, icon: Icon, href }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                aria-label={label}
+                title={label}
+                className="w-9 h-9 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-muted hover:text-accent hover:border-accent/50 transition-colors"
+              >
+                <Icon size={17} />
+              </a>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="flex justify-center md:justify-end"
+        >
+          <div className="relative w-56 sm:w-64 md:w-72">
+            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface border border-slate-200 p-2 shadow-sm">
+              <img
+                src={profileImg}
+                alt="Pranavan Sanmugananthan"
+                className="w-full h-full object-cover rounded-xl"
+              />
+            </div>
+            <div className="mt-3 px-3.5 py-2 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">
+                  B.Sc. (Hons) SE
+                </p>
+                <p className="text-xs font-semibold text-dark">
+                  University of Kelaniya
+                </p>
+              </div>
+              <span className="text-[11px] font-mono font-medium text-muted bg-slate-100 px-2 py-0.5 rounded">
+                2026–2030
+              </span>
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 };
 
-const SocialIcon = ({ icon, href }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="text-dark/40">
-    {icon}
-  </a>
-);
-
 export default Hero;
-

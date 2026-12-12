@@ -7,15 +7,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        accent: "#00D4B4",
-        dark: "#111111",
-        light: "#F9F9F9",
+        accent: "#0D9488",
+        "accent-bright": "#00D4B4",
+        dark: "#0F172A",
+        muted: "#475569",
+        surface: "#F8FAFC",
       },
       fontFamily: {
-        syne: ["Syne", "sans-serif"],
-        dmsans: ["DM Sans", "sans-serif"],
+        display: ['"Plus Jakarta Sans"', "sans-serif"],
+        sans: ["Inter", "sans-serif"],
+        mono: ['"JetBrains Mono"', "monospace"],
       },
     },
   },
   plugins: [],
-}
+};

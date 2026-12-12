@@ -1,66 +1,151 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Code, Server, Wrench, Database } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import { Briefcase, Calendar, MapPin, Monitor, Building2 } from "lucide-react";
+import SectionHeader from "../SectionHeader";
 
-const Label = ({ index, text }) => (
-  <div className="flex items-center gap-4 mb-8">
-    <span className="text-xs font-bold text-accent font-syne tracking-widest">{index} /</span>
-    <span className="text-xs font-bold text-dark/40 font-syne tracking-widest uppercase">{text}</span>
-  </div>
-);
+const systems = [
+  {
+    name: "Finance Management System",
+    icon: Building2,
+    stack: ["Laravel", "Livewire", "PHP", "jQuery", "MySQL", "MVC"],
+    groups: [
+      {
+        heading: "Salary & Payroll Management",
+        items: [
+          "Implemented daily and late-based salary calculation logic.",
+          "Built PDF salary slip generation and Excel export functionalities.",
+          "Implemented salary credit confirmation notifications sent directly to employees' mobile phones.",
+        ],
+      },
+      {
+        heading: "Loans, Reporting & Workflows",
+        items: [
+          "Contributed to Disbursed Loan and Bad Debt Loan management modules.",
+          "Developed Rejected Loan, Employee-wise Overcontract, and Expense Reports.",
+          "Built Leave Management (creation, submission, approval) and Expense Management workflows alongside ongoing system enhancements.",
+        ],
+      },
+    ],
+  },
+  {
+    name: "Supermarket Point of Sale (POS) System",
+    icon: Monitor,
+    stack: ["C#", "MySQL", "MVC", "Desktop App"],
+    groups: [
+      {
+        heading: "Database & Business Logic",
+        items: [
+          "Developed and maintained the desktop POS application following the MVC architectural pattern.",
+          "Worked with MySQL Stored Procedures, Views, and Triggers to handle database operations and business logic.",
+        ],
+      },
+      {
+        heading: "Billing, Printing & Data Export",
+        items: [
+          "Implemented and maintained POS billing and receipt/bill printing workflows.",
+          "Developed Excel export functionality for system data and contributed to core desktop features.",
+        ],
+      },
+    ],
+  },
+];
 
 const Experience = () => {
-  const jobs = [
-    {
-      company: "MyDynamica",
-      role: "Software Intern",
-      duration: "Present",
-      description: [
-        "Developing core features for university management tools using Laravel.",
-        "Building responsive user interfaces with React and Tailwind CSS.",
-        "Optimizing database queries and system performance.",
-        "Collaborating with the startup team on UI/UX improvements."
-      ]
-    }
-  ];
-
   return (
-    <section id="experience" className="py-24 md:py-40 px-6 max-w-5xl mx-auto border-t border-gray-100">
-      <Label index="03" text="EXPERIENCE" />
-      <h2 className="text-3xl md:text-5xl font-syne font-bold mb-16">Where I've Worked</h2>
-      <div className="space-y-12">
-        {jobs.map((job, idx) => (
-          <motion.div
-            key={job.company}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="p-12 border border-gray-100"
-          >
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-              <div>
-                <h3 className="text-2xl font-syne font-bold text-dark">{job.company}</h3>
-                <p className="text-accent font-medium tracking-wide">{job.role}</p>
-              </div>
-              <div className="text-dark/40 font-syne font-bold text-sm tracking-widest uppercase">
-                {job.duration}
-              </div>
+    <section
+      id="experience"
+      className="py-10 md:py-14 px-5 sm:px-6 max-w-5xl mx-auto border-t border-slate-100"
+    >
+      <SectionHeader
+        index="03"
+        label="Experience"
+        title="Work Experience"
+      />
+
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.45 }}
+        className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 md:p-7 shadow-sm"
+      >
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div className="flex items-start gap-3.5">
+            <div className="p-2.5 rounded-xl bg-dark text-white shrink-0">
+              <Briefcase size={20} />
             </div>
-            <ul className="space-y-4 max-w-2xl">
-              {job.description.map((item, i) => (
-                <li key={i} className="text-dark/60 leading-relaxed flex gap-4">
-                  <span className="text-accent mt-1.5">•</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        ))}
-      </div>
+            <div>
+              <h3 className="text-lg sm:text-xl font-display font-extrabold text-dark">
+                Software Intern
+              </h3>
+              <p className="text-sm font-semibold text-accent">MyDynamica</p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2 text-xs text-muted">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface border border-slate-200/80 font-mono font-medium text-dark">
+              <Calendar size={13} className="text-accent" />
+              Sep 2025 – Feb 2026 (6 mos)
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface border border-slate-200/80 font-medium">
+              <MapPin size={13} className="text-accent" />
+              Jaffna District, Northern Province, Sri Lanka
+            </span>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-5 mt-5">
+          {systems.map((sys) => {
+            const SysIcon = sys.icon;
+            return (
+              <div
+                key={sys.name}
+                className="rounded-xl bg-surface border border-slate-200/80 p-4 sm:p-5 flex flex-col"
+              >
+                <div className="flex items-center gap-2.5 mb-3">
+                  <div className="p-1.5 rounded-lg bg-accent/10 text-accent">
+                    <SysIcon size={17} />
+                  </div>
+                  <h4 className="text-base font-display font-bold text-dark">
+                    {sys.name}
+                  </h4>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {sys.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-mono font-medium text-dark/80"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="space-y-3.5 text-xs sm:text-sm text-muted">
+                  {sys.groups.map((group) => (
+                    <div key={group.heading}>
+                      <p className="text-xs font-display font-bold text-dark uppercase tracking-wide mb-1.5">
+                        {group.heading}
+                      </p>
+                      <ul className="space-y-1.5">
+                        {group.items.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2 leading-relaxed">
+                            <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0 mt-1.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </motion.div>
     </section>
   );
 };
 
 export default Experience;
-
