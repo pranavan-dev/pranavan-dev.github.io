@@ -10,7 +10,7 @@ const projects = [
     icon: Building2,
     description:
       "Full-stack MVC finance platform featuring daily and late-based salary calculation, PDF salary slips, Excel exports, mobile credit alerts, loan management, leave/expense approvals, and analytical reports.",
-    stack: ["Laravel", "Livewire", "PHP", "jQuery", "MySQL", "MVC","MySql"],
+    stack: ["Laravel", "Livewire", "PHP", "jQuery", "MySQL", "MVC"],
   },
   {
     title: "Supermarket Point of Sale (POS)",

@@ -52,6 +52,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
+          className="order-2 md:order-1"
         >
           <div className="flex flex-wrap items-center gap-2.5 mb-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
@@ -75,7 +76,7 @@ const Hero = () => {
 
           <p className="text-sm sm:text-base text-muted max-w-xl leading-relaxed mb-5">
             Building practical full-stack web applications, enterprise finance &amp;
-            POS systems, and workflow automation-while actively exploring
+            POS systems, and workflow automation, while actively exploring
             Artificial Intelligence and Machine Learning.
           </p>
 
@@ -139,7 +140,7 @@ const Hero = () => {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex justify-center md:justify-end"
+          className="order-1 md:order-2 flex justify-center md:justify-end"
         >
           <div className="relative flex flex-col items-center">
             <div className="relative">
@@ -158,7 +159,7 @@ const Hero = () => {
             <div className="mt-4 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-sm flex items-center gap-3">
               <div>
                 <p className="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold leading-tight">
-                  B.Sc. (Honours)  SE
+                  B.Sc. (Honours) SE
                 </p>
                 <p className="text-xs font-semibold text-dark leading-tight">
                   University of Kelaniya

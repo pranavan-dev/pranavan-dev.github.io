@@ -42,7 +42,7 @@ const links = [
   {
     label : "Instagram",
     value: "pranavan_dev",
-    href:"https://www.instagra  m.com/pranavan_dev/",
+    href: "https://www.instagram.com/pranavan_dev/",
     icon: Instagram,
   },
   {
