@@ -134,24 +134,30 @@ const Hero = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="flex justify-center md:justify-end"
         >
-          <div className="relative w-56 sm:w-64 md:w-72">
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface border border-slate-200 p-2 shadow-sm">
-              <img
-                src={profileImg}
-                alt="Pranavan Sanmugananthan"
-                className="w-full h-full object-cover rounded-xl"
-              />
+          <div className="relative flex flex-col items-center">
+            <div className="relative">
+              <div className="absolute -inset-2 rounded-full bg-accent/15 blur-xl" />
+              <div className="relative w-52 h-52 sm:w-60 sm:h-60 md:w-64 md:h-64 rounded-full p-1 bg-gradient-to-tr from-accent via-accent-bright to-accent/40 shadow-md">
+                <div className="w-full h-full rounded-full p-1 bg-white overflow-hidden">
+                  <img
+                    src={profileImg}
+                    alt="Pranavan Sanmugananthan"
+                    className="w-full h-full object-cover object-top rounded-full"
+                  />
+                </div>
+              </div>
             </div>
-            <div className="mt-3 px-3.5 py-2 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-between gap-2">
+
+            <div className="mt-4 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-sm flex items-center gap-3">
               <div>
-                <p className="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold leading-tight">
                   B.Sc. (Hons) SE
                 </p>
-                <p className="text-xs font-semibold text-dark">
+                <p className="text-xs font-semibold text-dark leading-tight">
                   University of Kelaniya
                 </p>
               </div>
-              <span className="text-[11px] font-mono font-medium text-muted bg-slate-100 px-2 py-0.5 rounded">
+              <span className="text-[11px] font-mono font-medium text-muted bg-slate-100 px-2.5 py-0.5 rounded-full">
                 2026–2030
               </span>
             </div>
