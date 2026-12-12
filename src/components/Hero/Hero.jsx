@@ -9,6 +9,13 @@ import {
   MapPin,
   Sparkles,
   Download,
+  Command,
+  Terminal,
+  Code2,
+  Cpu,
+  Zap,
+  Award,
+  Layers,
 } from "lucide-react";
 import profileImg from "../../assets/profile.jpg";
 
@@ -74,7 +81,7 @@ const Hero = () => {
 
           <div className="flex flex-wrap items-center gap-2 mb-6">
             <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted/80 mr-1 inline-flex items-center gap-1">
-              <Sparkles size={12} className="text-accent" /> Top Skills:
+              <Award size={15} className="text-accent" /> Top Skills:
             </span>
             {topSkills.map((skill) => (
               <span

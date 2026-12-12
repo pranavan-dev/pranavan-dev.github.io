@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Cpu, Target, Layers } from "lucide-react";
+import { Cpu, Target, Layers, ZapIcon, Blocks, GitFork, LayoutGrid } from "lucide-react";
 import SectionHeader from "../SectionHeader";
 
 const highlights = [
@@ -28,7 +28,7 @@ const About = () => {
       className="py-10 md:py-14 px-5 sm:px-6 max-w-5xl mx-auto"
     >
       <SectionHeader
-        index="01"
+        index="04"
         label="About"
         title="Who I Am"
       />
@@ -56,7 +56,7 @@ const About = () => {
           </p>
           <p>
             I enjoy turning complex business requirements into reliable
-            software—spanning full-stack web development, payroll &amp; loan
+            software spanning full-stack web development, payroll &amp; loan
             workflows, POS systems, and database engineering. My key areas of
             interest include{" "}
             <span className="text-dark font-medium">

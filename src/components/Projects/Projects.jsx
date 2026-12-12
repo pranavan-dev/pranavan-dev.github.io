@@ -47,7 +47,7 @@ const Projects = () => {
       className="py-10 md:py-14 px-5 sm:px-6 max-w-5xl mx-auto border-t border-slate-100"
     >
       <SectionHeader
-        index="04"
+        index="01"
         label="Projects"
         title="Featured Projects"
         subtitle="Production systems, academic software, and web applications I have engineered."

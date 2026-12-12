@@ -16,10 +16,10 @@ const App = () => {
       <Navbar />
       <main>
         <Hero />
-        <About />
+        <Projects />
         <Skills />
         <Experience />
-        <Projects />
+        <About />
         <Education />
       </main>
       <Footer />

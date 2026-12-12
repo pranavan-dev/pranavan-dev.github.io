@@ -7,6 +7,7 @@ import mhcLogo from "../../assets/manipay-hindu-college-logo.png";
 
 const educationItems = [
   {
+    id:1,
     institution: "University of Kelaniya, Sri Lanka",
     program: "B.Sc. (Honours) in Software Engineering",
     status: "Undergraduate",
@@ -17,6 +18,7 @@ const educationItems = [
     highlight: true,
   },
   {
+    id:2,
     institution: "J/Manipay Hindu College",
     program: "Secondary Education",
     status: "Alumni",
@@ -40,6 +42,7 @@ const Education = () => {
 
       <div className="grid md:grid-cols-2 gap-4">
         {educationItems.map((edu, idx) => (
+          
           <motion.div
             key={edu.institution}
             initial={{ opacity: 0, y: 14 }}
