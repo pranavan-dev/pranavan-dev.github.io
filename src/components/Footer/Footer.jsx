@@ -33,8 +33,8 @@ const links = [
   },
   {
     label: "X (Twitter)",
-    value: "@PranavanT2004",
-    href: "https://x.com/PranavanT2004",
+    value: "@pranavan_dev",
+    href: "https://x.com/pranavan_dev",
     icon: Twitter,
   },
 ];
