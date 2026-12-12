@@ -3,11 +3,12 @@ import { motion } from "framer-motion";
 import { GraduationCap, Calendar } from "lucide-react";
 import SectionHeader from "../SectionHeader";
 import uokLogo from "../../assets/university-of-kelaniya-logo.png";
+import mhcLogo from "../../assets/manipay-hindu-college-logo.png";
 
 const educationItems = [
   {
     institution: "University of Kelaniya, Sri Lanka",
-    program: "B.Sc. (Hons) in Software Engineering",
+    program: "B.Sc. (Honours) in Software Engineering",
     status: "Undergraduate",
     period: "March 2026 – March 2030",
     details:
@@ -20,7 +21,7 @@ const educationItems = [
     program: "Secondary Education",
     status: "Alumni",
     period: "January 2015 – January 2024",
-    logo: null,
+    logo: mhcLogo,
     highlight: false,
   },
 ];
