@@ -7,7 +7,7 @@ const categories = [
   {
     title: "Languages",
     icon: Code2,
-    skills: ["Java", "Python", "C#", "JavaScript (ES6+)", "PHP", "SQL"],
+    skills: ["Java", "Python", "C", "C#", "JavaScript (ES6+)", "PHP", "SQL"],
   },
   {
     title: "Frameworks & Web",
@@ -16,6 +16,7 @@ const categories = [
       "Laravel",
       "Livewire",
       "React.js",
+      "Java Swing",
       "ASP.NET MVC",
       ".NET Framework",
       "Filament",

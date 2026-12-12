@@ -6,6 +6,7 @@ import {
   Twitter,
   ExternalLink,
   MapPin,
+  Phone,
   Copy,
   Check,
 } from "lucide-react";
@@ -56,7 +57,7 @@ const Footer = () => {
       <div className="rounded-2xl bg-dark text-white p-6 sm:p-8 grid lg:grid-cols-[1fr_1.3fr] gap-6 md:gap-8 items-center">
         <div>
           <span className="text-xs font-mono font-semibold uppercase tracking-widest text-accent-bright">
-            05 / Contact
+            06 / Contact
           </span>
           <h2 className="text-2xl sm:text-3xl font-display font-extrabold mt-2 mb-2.5">
             Let&apos;s Connect
@@ -65,9 +66,18 @@ const Footer = () => {
             Open to software engineering internships, full-stack development
             projects, automation work, and AI/ML collaborations.
           </p>
-          <div className="inline-flex items-center gap-1.5 text-xs text-slate-300 font-medium">
-            <MapPin size={14} className="text-accent-bright" />
-            Jaffna District, Northern Province, Sri Lanka
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300 font-medium">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin size={14} className="text-accent-bright" />
+              Jaffna District, Northern Province, Sri Lanka
+            </span>
+            <a
+              href="tel:+94762595385"
+              className="inline-flex items-center gap-1.5 hover:text-accent-bright transition-colors"
+            >
+              <Phone size={14} className="text-accent-bright" />
+              +94 76 259 5385
+            </a>
           </div>
         </div>
 

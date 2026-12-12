@@ -5,6 +5,7 @@ import {
   About,
   Skills,
   Experience,
+  Projects,
   Education,
   Footer,
 } from "./components";
@@ -18,6 +19,7 @@ const App = () => {
         <About />
         <Skills />
         <Experience />
+        <Projects />
         <Education />
       </main>
       <Footer />

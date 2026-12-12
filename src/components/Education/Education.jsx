@@ -10,6 +10,8 @@ const educationItems = [
     program: "B.Sc. (Hons) in Software Engineering",
     status: "Undergraduate",
     period: "March 2026 – March 2030",
+    details:
+      "Relevant modules: Object-Oriented Programming, Database Management Systems, Data Structures and Algorithms, C Programming.",
     logo: uokLogo,
     highlight: true,
   },
@@ -30,7 +32,7 @@ const Education = () => {
       className="py-10 md:py-14 px-5 sm:px-6 max-w-5xl mx-auto border-t border-slate-100"
     >
       <SectionHeader
-        index="04"
+        index="05"
         label="Education"
         title="Academic Background"
       />
@@ -70,6 +72,11 @@ const Education = () => {
                   {edu.institution}
                 </h3>
                 <p className="text-sm text-muted mt-0.5">{edu.program}</p>
+                {edu.details && (
+                  <p className="text-xs text-muted/90 mt-2 leading-relaxed">
+                    {edu.details}
+                  </p>
+                )}
               </div>
             </div>
 

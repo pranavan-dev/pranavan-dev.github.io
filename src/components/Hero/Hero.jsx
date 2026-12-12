@@ -8,6 +8,7 @@ import {
   ArrowRight,
   MapPin,
   Sparkles,
+  Download,
 } from "lucide-react";
 import profileImg from "../../assets/profile.jpg";
 
@@ -68,7 +69,7 @@ const Hero = () => {
           <p className="text-sm sm:text-base text-muted max-w-xl leading-relaxed mb-5">
             Building practical full-stack web applications, enterprise finance &amp;
             POS systems, and workflow automation—while actively exploring
-            Artificial Intelligence, Machine Learning, and Robotics.
+            Artificial Intelligence and Machine Learning.
           </p>
 
           <div className="flex flex-wrap items-center gap-2 mb-6">
@@ -87,14 +88,24 @@ const Hero = () => {
 
           <div className="flex flex-wrap items-center gap-3 mb-6">
             <a
-              href="#experience"
-              className="px-5 py-2.5 rounded-lg bg-dark text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-accent transition-colors"
+              href="#projects"
+              className="px-4 py-2.5 rounded-lg bg-dark text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-accent transition-colors"
             >
-              View Experience <ArrowRight size={16} />
+              View Projects <ArrowRight size={16} />
+            </a>
+            <a
+              href="/Pranavan_Sanmugananthan_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Pranavan_Sanmugananthan_CV.pdf"
+              className="px-4 py-2.5 rounded-lg border border-accent/40 bg-accent/5 text-accent text-sm font-semibold inline-flex items-center gap-2 hover:bg-accent hover:text-white transition-colors"
+            >
+              <Download size={15} />
+              Download CV
             </a>
             <a
               href="#contact"
-              className="px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-dark text-sm font-semibold hover:border-dark transition-colors"
+              className="px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-dark text-sm font-semibold hover:border-dark transition-colors"
             >
               Get in Touch
             </a>

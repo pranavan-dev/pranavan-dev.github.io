@@ -12,7 +12,7 @@ const highlights = [
   {
     icon: Cpu,
     title: "Automation & AI Exploration",
-    desc: "Actively exploring Artificial Intelligence, Machine Learning, Robotics, and workflow automation toward becoming an AI Engineer.",
+    desc: "Actively exploring Artificial Intelligence, Machine Learning, and workflow automation toward becoming an AI Engineer.",
   },
   {
     icon: Target,
@@ -67,7 +67,7 @@ const About = () => {
           <p>
             Beyond traditional software development, I am deeply interested in{" "}
             <span className="text-dark font-medium">
-              Artificial Intelligence, Machine Learning, and Robotics
+              Artificial Intelligence and Machine Learning
             </span>
             . I am actively expanding my knowledge in AI-related technologies
             and working toward my long-term goal of becoming an{" "}
