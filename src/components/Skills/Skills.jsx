@@ -10,7 +10,7 @@ const categories = [
     skills: ["Java", "Python", "C", "C#", "JavaScript (ES6+)", "PHP", "SQL"],
   },
   {
-    title: "Frameworks & Web",
+    title: "Frameworks",
     icon: Layers,
     skills: [
       "Laravel",
@@ -32,7 +32,7 @@ const categories = [
     skills: ["MySQL", "MariaDB", "PostgreSQL", "MongoDB", "SQLite"],
   },
   {
-    title: "Tools & Core Focus",
+    title: "Tools",
     icon: Wrench,
     skills: [
       "Git & GitHub",
