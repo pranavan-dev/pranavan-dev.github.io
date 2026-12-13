@@ -10,12 +10,12 @@ Concrete improvements for this portfolio, based on the current site (hero, proje
 
 - [ ] **Show the work, not only describe it.** Finance, POS, and Library cards have no screenshot, demo, or repo. Add one image (or a short GIF) per project, and a GitHub or live link wherever you can share the code. The portfolio card is the only one with a link today.
 - [ ] **Add one AI or automation project.** The headline says “Aspiring AI Engineer,” but every featured project is traditional software. A small, real project (classifier, chatbot, automation script, or notebook with a clear result) makes that claim believable.
-- [ ] **Match navigation to the page.** The page order is Projects → Skills → Experience → About → Education. The nav is About → Skills → Experience → Projects → Education. Pick one order and use it in both places so people are not jumping backward.
-- [ ] **Fix broken or conflicting links.**
+- [x] **Match navigation to the page.** The page order is Projects → Skills → Experience → About → Education. The nav is About → Skills → Experience → Projects → Education. Pick one order and use it in both places so people are not jumping backward.
+- [x] **Fix broken or conflicting links.**
   - Instagram href is `https://www.instagra  m.com/pranavan_dev/` (a space in the domain), so the link does not open.
   - X is `https://x.com/PranavanT2004` in the hero and `https://x.com/pranavan_dev` (shown as `@pranavan_dev`) in the footer. Use one account everywhere.
-- [ ] **Tighten the hero sentence.** “workflow automation-while actively exploring” needs a space or an em dash before “while.” Also “B.Sc. (Honours)  SE” has a double space.
-- [ ] **Remove the duplicate skill chip.** Finance Management lists both `MySQL` and `MySql`.
+- [x] **Tighten the hero sentence.** “workflow automation-while actively exploring” needs a space or an em dash before “while.” Also “B.Sc. (Honours)  SE” has a double space.
+- [x] **Remove the duplicate skill chip.** Finance Management lists both `MySQL` and `MySql`.
 
 ## Content that helps you get hired
 

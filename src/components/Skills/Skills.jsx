@@ -48,6 +48,8 @@ const categories = [
   },
 ];
 
+const primarySkills = ["Laravel", "Livewire", "PHP", "MySQL", "C#", "React.js"];
+
 const Skills = () => {
   return (
     <section
@@ -60,6 +62,14 @@ const Skills = () => {
         title="Technical Stack"
         subtitle="Core languages, frameworks, databases, and engineering tools used across production web and desktop applications."
       />
+
+      <div className="flex flex-wrap items-center gap-2 mb-4 text-xs">
+        <span className="font-semibold text-dark">Primary:</span>
+        {primarySkills.map((skill) => (
+          <span key={skill} className="px-2.5 py-1 rounded-md bg-accent/10 text-accent font-semibold">{skill}</span>
+        ))}
+        <span className="text-muted ml-1">Other listed skills are familiar tools and technologies.</span>
+      </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {categories.map((cat, idx) => {

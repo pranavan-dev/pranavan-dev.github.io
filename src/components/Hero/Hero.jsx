@@ -7,15 +7,8 @@ import {
   Mail,
   ArrowRight,
   MapPin,
-  Sparkles,
   Download,
-  Command,
-  Terminal,
-  Code2,
-  Cpu,
-  Zap,
   Award,
-  Layers,
 } from "lucide-react";
 import profileImg from "../../assets/profile.jpg";
 
@@ -35,7 +28,7 @@ const socials = [
   {
     label: "X (Twitter)",
     icon: Twitter,
-    href: "https://x.com/PranavanT2004",
+    href: "https://x.com/pranavan_dev",
   },
   {
     label: "Email",
@@ -159,7 +152,8 @@ const Hero = () => {
             <div className="mt-4 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-sm flex items-center gap-3">
               <div>
                 <p className="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold leading-tight">
-                  B.Sc. (Honours) SE
+                  B.Sc. (Honours) <br></br>
+                  in Software Engineering
                 </p>
                 <p className="text-xs font-semibold text-dark leading-tight">
                   University of Kelaniya
